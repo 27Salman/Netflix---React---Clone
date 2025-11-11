@@ -3,8 +3,18 @@ import {
     createUserWithEmailAndPassword, 
     getAuth, 
     signInWithEmailAndPassword, 
-    signOut} from "firebase/auth";
-import { addDoc, collection, getFirestore } from "firebase/firestore";
+    signOut,
+    onAuthStateChanged
+} from "firebase/auth";
+import { 
+    addDoc, 
+    collection, 
+    getFirestore,
+    doc,
+    setDoc,
+    getDoc,
+    onSnapshot
+} from "firebase/firestore";
 import { toast } from "react-toastify";
 
 // Your web app's Firebase configuration
@@ -38,7 +48,6 @@ const signup = async (name, email, password)=>{
     }
 }
 
-
 const login = async(email,password)=>{
     try {
         await signInWithEmailAndPassword(auth, email, password);
@@ -48,9 +57,15 @@ const login = async(email,password)=>{
     }
 }
 
-
 const logout = ()=>{
     signOut(auth);
 }
 
-export {auth, db, login, signup, logout};
+// Export all necessary functions
+export {
+    auth, 
+    db, 
+    login, 
+    signup, 
+    logout
+};

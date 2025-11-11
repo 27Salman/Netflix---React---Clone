@@ -1,0 +1,231 @@
+.watchlist-page {
+  min-height: 100vh;
+  background: #000;
+  color: white;
+}
+
+.watchlist-loading {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.watchlist-container {
+  padding: 120px 6% 50px;
+  max-width: 1600px;
+  margin: 0 auto;
+  min-height: calc(100vh - 300px);
+}
+
+.watchlist-container h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.watchlist-count {
+  color: #aaa;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.empty-watchlist {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+}
+
+.empty-content {
+  text-align: center;
+}
+
+.empty-content h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+  color: #e5e5e5;
+}
+
+.empty-content p {
+  font-size: 18px;
+  color: #999;
+  margin-bottom: 30px;
+}
+
+.browse-btn {
+  padding: 12px 30px;
+  background: #e50914;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.browse-btn:hover {
+  background: #f40612;
+}
+
+.watchlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.watchlist-card {
+  background: #181818;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.watchlist-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.watchlist-card-image {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.watchlist-card-image img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.watchlist-card:hover .watchlist-card-image img {
+  transform: scale(1.05);
+}
+
+.watchlist-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.watchlist-card:hover .watchlist-card-overlay {
+  opacity: 1;
+}
+
+.play-btn {
+  padding: 10px 25px;
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.watchlist-card-info {
+  padding: 20px;
+}
+
+.watchlist-card-info h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.watchlist-card-info h3:hover {
+  color: #e50914;
+}
+
+.watchlist-card-meta {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.watchlist-card-meta .rating {
+  color: #ffc107;
+  font-weight: 600;
+}
+
+.watchlist-card-meta .year {
+  color: #aaa;
+}
+
+.remove-btn {
+  width: 100%;
+  padding: 10px;
+  background: rgba(229, 9, 20, 0.1);
+  color: #e50914;
+  border: 1px solid #e50914;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.remove-btn:hover {
+  background: #e50914;
+  color: white;
+}
+
+@media (max-width: 1200px) {
+  .watchlist-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .watchlist-container {
+    padding: 100px 4% 30px;
+  }
+
+  .watchlist-container h1 {
+    font-size: 32px;
+  }
+
+  .watchlist-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .watchlist-card-image img {
+    height: 300px;
+  }
+
+  .empty-content h2 {
+    font-size: 24px;
+  }
+
+  .empty-content p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 500px) {
+  .watchlist-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .watchlist-card-image img {
+    height: 350px;
+  }
+}

@@ -2,45 +2,78 @@ import React, { useEffect, useState } from 'react'
 import './Player.css'
 import back_arrow_icon from '../../assets/back_arrow_icon.png'
 import { useNavigate, useParams } from 'react-router-dom'
+import { getTrailerKey, fetchMovieDetails } from '../../services/omdbService'
 
 const Player = () => {
-
   const {id} = useParams();
   const navigate = useNavigate();
 
-  const [apiData,setApiData] = useState({
-    name:'',
-    key:'',
-    published_at:'',
-    typeof:''
+  const [videoData, setVideoData] = useState({
+    name: '',
+    key: '',
+    published_at: '',
+    type: 'Trailer'
   });
+  const [loading, setLoading] = useState(true);
 
-  const options = {
-    method: 'GET',
-    headers: {
-      accept: 'application/json',
-      Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI1OGNlMTNhZWNmY2I1NTc2MWZmNGJlMjQ3ZDA1NDZlYyIsIm5iZiI6MTc2MTY0NzI4NC44NzEsInN1YiI6IjY5MDA5YWI0ZThmYTNjZmUzZjJhYjJiMiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.TpJ7yo7YfPhcdt9EB31-FjLIrfR6RG3ux1Foda0KJ0M'
-    }
-  };
+  useEffect(() => {
+    const fetchVideoData = async () => {
+      setLoading(true);
+      try {
+        // Get trailer key from our mapping
+        const trailerKey = getTrailerKey(id);
+        
+        // Fetch movie details for title
+        const movieDetails = await fetchMovieDetails(id);
+        
+        setVideoData({
+          name: `${movieDetails.title} - Official Trailer`,
+          key: trailerKey,
+          published_at: movieDetails.release_date,
+          type: 'Trailer'
+        });
+      } catch (error) {
+        console.error('Error loading trailer:', error);
+        // Use a default trailer if movie not found
+        setVideoData({
+          name: 'Movie Trailer',
+          key: 'dQw4w9WgXcQ',
+          published_at: new Date().toISOString(),
+          type: 'Trailer'
+        });
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  useEffect(()=>{
-    fetch(`https://api.themoviedb.org/3/movie/${id}/videos?language=en-US`, options)
-      .then(res => res.json())
-      .then(res => setApiData(res.results[0]))
-      .catch(err => console.error(err));
-  },[]);
+    fetchVideoData();
+  }, [id]);
 
-  
+  if (loading) {
+    return (
+      <div className="player">
+        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%'}}>
+          <div className="spinner"></div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="player">
-      <img src={back_arrow_icon} alt="" onClick={()=>{navigate(-2)}}/>
-      <iframe width='90%' height='90%' src={`https://www.youtube.com/embed/${apiData.key}`}
-      title='trailer' frameBorder='0' allowFullScreen></iframe>
+      <img src={back_arrow_icon} alt="" onClick={() => {navigate(-1)}}/>
+      <iframe 
+        width='90%' 
+        height='90%' 
+        src={`https://www.youtube.com/embed/${videoData.key}`}
+        title='trailer' 
+        frameBorder='0' 
+        allowFullScreen
+      ></iframe>
       <div className="player-info">
-        <p>{apiData.published_at.slice(0,10)}</p>
-        <p>{apiData.name}</p>
-        <p>{apiData.type}</p>
+        <p>{videoData.published_at}</p>
+        <p>{videoData.name}</p>
+        <p>{videoData.type}</p>
       </div>
     </div>
   )
